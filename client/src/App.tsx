@@ -12,7 +12,7 @@ import InventoryManagement from "./pages/InventoryManagement";
 function Router() {
   return (
     <Switch>
-      <Route path={"/ "} component={Home} />
+      <Route path={"/"} component={Home} />
       <Route path={"/cashier"} component={Cashier} />
       <Route path={"/admin/dashboard"} component={AdminDashboard} />
       <Route path={"/admin/inventory"} component={InventoryManagement} />

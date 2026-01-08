@@ -6,8 +6,8 @@ import * as db from "./db";
 import { InventoryService } from "./services/inventory.service";
 import { PricingService } from "./services/pricing.service";
 import { SalesService } from "./services/sales.service";
-import { ScaleManager, getScaleManager } from "./services/scale.service";
-import { PrinterManager, getPrinterManager, CashierReceiptFormatter, KitchenReceiptFormatter } from "./services/printer.service";
+import { getScaleManager } from "./services/scale.service";
+import { getPrinterManager, CashierReceiptFormatter, KitchenReceiptFormatter } from "./services/printer.service";
 import { WhatsAppService, ReportGenerator } from "./services/whatsapp.service";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -29,10 +29,7 @@ export const appRouter = router({
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {
-      const { COOKIE_NAME } = require("@shared/const");
-      const { getSessionCookieOptions } = require("./_core/cookies");
-      const cookieOptions = getSessionCookieOptions(ctx.req);
-      ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
+      ctx.res.clearCookie("auth_token", { maxAge: -1 });
       return { success: true } as const;
     }),
   }),
